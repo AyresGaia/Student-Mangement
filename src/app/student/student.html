@@ -1,0 +1,88 @@
+<div class="form-container">
+  <h2>Add Student</h2>
+  <form (ngSubmit)="addStudent()" #studentForm="ngForm">
+    <input type="text" placeholder="First Name" [(ngModel)]="newStudent.firstName" name="firstName" required />
+    <input type="text" placeholder="Middle Name" [(ngModel)]="newStudent.middleName" name="middleName" />
+    <input type="text" placeholder="Last Name" [(ngModel)]="newStudent.lastName" name="lastName" required />
+    <input type="text" placeholder="Roll Number" [(ngModel)]="newStudent.rollNumber" name="rollNumber" required />
+    <input type="text" placeholder="Class Name" [(ngModel)]="newStudent.className" name="className" required />
+    <input type="number" placeholder="Age" [(ngModel)]="newStudent.age" name="age" required />
+    <input type="date" [(ngModel)]="newStudent.dob" name="dob" required />
+    
+    <select [(ngModel)]="newStudent.gender" name="gender" required>
+      <option value="" disabled>Select Gender</option>
+      <option value="Male">Male</option>
+      <option value="Female">Female</option>
+      <option value="Other">Other</option>
+    </select>
+
+    <button type="submit">Add Student</button>
+  </form>
+</div>
+
+<hr />
+
+<div class="table-container">
+  <h2>Students List</h2>
+  <table border="1">
+    <thead>
+      <tr>
+        <th>First Name</th>
+        <th>Middle Name</th>
+        <th>Last Name</th>
+        <th>Roll Number</th>
+        <th>Class Name</th>
+        <th>Age</th>
+        <th>DOB</th>
+        <th>Gender</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let student of students; let i = index">
+        <td>
+          <span *ngIf="!student.isEditing">{{student.firstName}}</span>
+          <input *ngIf="student.isEditing" [(ngModel)]="student.firstName" />
+        </td>
+        <td>
+          <span *ngIf="!student.isEditing">{{student.middleName}}</span>
+          <input *ngIf="student.isEditing" [(ngModel)]="student.middleName" />
+        </td>
+        <td>
+          <span *ngIf="!student.isEditing">{{student.lastName}}</span>
+          <input *ngIf="student.isEditing" [(ngModel)]="student.lastName" />
+        </td>
+        <td>
+          <span *ngIf="!student.isEditing">{{student.rollNumber}}</span>
+          <input *ngIf="student.isEditing" [(ngModel)]="student.rollNumber" />
+        </td>
+        <td>
+          <span *ngIf="!student.isEditing">{{student.className}}</span>
+          <input *ngIf="student.isEditing" [(ngModel)]="student.className" />
+        </td>
+        <td>
+          <span *ngIf="!student.isEditing">{{student.age}}</span>
+          <input *ngIf="student.isEditing" type="number" [(ngModel)]="student.age" />
+        </td>
+        <td>
+          <span *ngIf="!student.isEditing">{{student.dob}}</span>
+          <input *ngIf="student.isEditing" type="date" [(ngModel)]="student.dob" />
+        </td>
+        <td>
+          <span *ngIf="!student.isEditing">{{student.gender}}</span>
+          <select *ngIf="student.isEditing" [(ngModel)]="student.gender">
+            <option>Male</option>
+            <option>Female</option>
+            <option>Other</option>
+          </select>
+        </td>
+        <td>
+          <button *ngIf="!student.isEditing" (click)="editStudent(student)">Edit</button>
+          <button *ngIf="student.isEditing" (click)="saveStudent(student)">Save</button>
+          <button (click)="deleteStudent(i)">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+

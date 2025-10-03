@@ -1,0 +1,92 @@
+
+.form-container, .table-container {
+  margin: 20px auto;
+  padding: 20px;
+  background: #f9f9f9;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+
+h2 {
+  text-align: center;
+  margin-bottom: 15px;
+  color: #4a4a4a;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+form {
+  display: grid;
+  grid-template-columns: 1fr; 
+  gap: 12px;
+}
+
+form input, form select {
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 14px;
+  transition: 0.2s ease;
+}
+
+form input:focus, form select:focus {
+  border-color: #5a67d8;
+  outline: none;
+  box-shadow: 0 0 4px rgba(90,103,216,0.4);
+}
+
+form button {
+  padding: 12px;
+  background: #5a67d8;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 15px;
+  transition: 0.2s ease;
+}
+
+form button:hover {
+  background: #434190;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+  overflow-x: auto;
+}
+
+table thead {
+  background: #5a67d8;
+  color: white;
+}
+
+table th, table td {
+  border: 1px solid #ddd;
+  padding: 10px;
+  text-align: center;
+  font-size: 14px;
+}
+
+table tbody tr:nth-child(even) {
+  background: #f3f3f3;
+}
+
+
+button {
+  margin: 2px;
+  padding: 6px 12px;
+  border-radius: 5px;
+  border: none;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+button:nth-child(1) { background: #38a169; color: white; }
+button:nth-child(1):hover { background: #2f855a; }
+button:nth-child(2) { background: #3182ce; color: white; }
+button:nth-child(2):hover { background: #2b6cb0; }
+button:nth-child(3) { background: #e53e3e; color: white; }
+button:nth-child(3):hover { background: #c53030; }
+
